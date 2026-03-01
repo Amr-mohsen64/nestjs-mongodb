@@ -1,0 +1,628 @@
+{
+  "info": {
+    "_postman_id": "ade56a2f-27ee-419b-aa8f-39c72de3d12e",
+    "name": "nest",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "mySQL",
+      "item": [
+        {
+          "name": "createUser",
+          "id": "98eba6c5-2029-4eeb-a1e6-495442e893af",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\": \"amr\",\r\n    \"lastName\": \"mohsen\",\r\n    \"age\": 12\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/user/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "user",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getUser",
+          "id": "95ed1443-af42-4bc9-a63f-b781eb64a5dc",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/user/b56b7fc1-b21b-4f50-849d-cb662a0357e9s",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "user",
+                "b56b7fc1-b21b-4f50-849d-cb662a0357e9s"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateUser",
+          "id": "6dbc35a1-c2d2-46f7-bbfc-e6d5d22b23fa",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\": \"hamadasss\",\r\n    \"lastName\": \"mohsen\",\r\n    \"age\": 12\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/user/b56b7fc1-b21b-4f50-849d-cb662a0357e9",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "user",
+                "b56b7fc1-b21b-4f50-849d-cb662a0357e9"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteUser",
+          "id": "ddf6e764-8f34-4bf9-8b98-c838f52e079c",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/user/b56b7fc1-b21b-4f50-849d-cb662a0357e9",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "user",
+                "b56b7fc1-b21b-4f50-849d-cb662a0357e9"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllUsers",
+          "id": "75abb065-755a-450d-aa39-f5bbf4ff37b6",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/user/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "user",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "162f5d4a-d14d-401d-87f3-a560ca750f48"
+    },
+    {
+      "name": "noSql",
+      "item": [
+        {
+          "name": "auth",
+          "item": [
+            {
+              "name": "sign-in",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "e30679fc-0619-47ae-be9d-df5bb91bd2be",
+                    "exec": [
+                      "const response = pm.response.json();\r",
+                      "\r",
+                      "pm.environment.set(\"jwt_token\", response.token);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "ee265847-3bd0-4fbf-b6c4-375d78362f7e",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n     \"email\": \"amrmohsen72@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/sign-in/",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "sign-in",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "sign-up",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "dc8883f5-4205-400f-93ed-14a4e3d79951",
+                    "exec": [
+                      "const response = pm.response.json();\r",
+                      "\r",
+                      "pm.environment.set(\"JWT\", response.token);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "79a66723-26ac-41c2-9220-dc8e1e4eb16f",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"ahmedmohsen72@gmail.com\",\r\n    \"password\": \"123456\",\r\n    \"firstName\": \"ahmed\",\r\n    \"lastName\": \"mohsen\",\r\n    \"role\":\"manager\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/sign-up/",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "sign-up",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "id": "8c907993-42bb-4db2-90af-e903b8e6b574"
+        },
+        {
+          "name": "User for admin and managers",
+          "item": [
+            {
+              "name": "getAllUsers",
+              "id": "093f18bd-572c-4fe9-b20f-9fd4a3ff46c1",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/user/",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "user",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "createUser",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "8e644635-2fb9-49ab-821f-35379a6f3f1a",
+                    "exec": [
+                      "const response = pm.response.json();\r",
+                      "\r",
+                      "pm.environment.set(\"JWT\", response.token);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "25c022a4-a3f2-4380-a4f6-a455ecdf86f4",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"firstName\": \"amr\",\r\n    \"lastName\": \"mohsen\",\r\n    \"email\":\"a@g.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/user/",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "user",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "getUser",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "9e666d56-b29b-4328-8d1d-2d41e2dc2b70",
+                    "exec": [
+                      "const response = pm.response.json();\r",
+                      "\r",
+                      "pm.environment.set(\"JWT\", response.token);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "d3990847-d395-4edd-98f1-0627d0ef0479",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/user/69a0fc58d3836f79eff7759f5",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "user",
+                    "69a0fc58d3836f79eff7759f5"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "updateUser",
+              "id": "5572a0ec-df84-4191-bc9b-38af6939d73c",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{jwt_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\":\"a.dev@g.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/user/69a3aaf1cf2a723c5d449c97",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "user",
+                    "69a3aaf1cf2a723c5d449c97"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "deleteUser",
+              "id": "32e86e81-073c-4957-8d80-e29f798b9ca2",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/user/b56b7fc1-b21b-4f50-849d-cb662a0357e9",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "user",
+                    "b56b7fc1-b21b-4f50-849d-cb662a0357e9"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "id": "64fe8db0-8f74-48df-998c-288d9cf09727"
+        },
+        {
+          "name": "orders",
+          "item": [
+            {
+              "name": "order_stripe_payment",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "cad1a214-b67a-4b6f-b717-2703e2783ced",
+                    "exec": [
+                      "const response = pm.response.json();\r",
+                      "\r",
+                      "pm.environment.set(\"JWT\", response.token);"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "id": "b942d850-3443-4344-893f-3dd81b04610d",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFtcm1vaHNlbjcyQGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3MjMzMzg2MiwiZXhwIjoxNzcyMzM3NDYyfQ.h8oJGo4V7jddPzXleYwA18-sGnGNkfApy8kIuWe6p_Y",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"description\": \"fake order\",\r\n    \"price\": 100,\r\n    \"user_id\": \"1234567890\",\r\n    \"urlSuccess\": \"http://localhost:3000/success\",\r\n    \"urlCancel\": \"http://localhost:3000/cancel\",\r\n    \"email\": \"user@example.com\",\r\n    \"logo\": \"http://localhost:3000/logo.png\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/checkout-completed/stripe",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "checkout-completed",
+                    "stripe"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "id": "f95c027d-81ab-421a-ab9c-e14f0737ffb4"
+        },
+        {
+          "name": "static_files",
+          "id": "d6c4f8c6-ab29-40da-810e-22a7930aabed",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/client/amr.jpg",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "client",
+                "amr.jpg"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload_image",
+          "id": "2616f167-fc93-409e-ab3b-119107e40034",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/NTG/Desktop/photo_2025-09-22_16-34-44.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/upload/file",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "upload",
+                "file"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "transaltion",
+          "id": "15a8c480-5290-4aea-ab3b-3513becab328",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080?lang=en",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "query": [
+                {
+                  "key": "lang",
+                  "value": "en"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "830f5fb2-8f3d-4dda-b1d5-df51fb07dfbc"
+    }
+  ]
+}
